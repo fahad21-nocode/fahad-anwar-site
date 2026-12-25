@@ -1,8 +1,8 @@
-"""Turn the Home Office register CSVs into the tracker's data files.
+"""Turn the Home Office register CSVs into the tracker page and its CSV.
 
 Usage: python build.py <folder with the two CSVs> [date]
 """
-import csv, json, pathlib, re, sys
+import csv, html, pathlib, re, sys
 import duckdb
 
 root = pathlib.Path(__file__).parent
@@ -24,9 +24,26 @@ rows = run("rows").fetchall()
 assert total == len(rows) == sum(n for _, n in by_town)
 
 out = root / "docs/data"
-(out / "sponsors.json").write_text(json.dumps(
-    {"date": date, "total": total, "towns": towns, "all": everyone, "byTown": by_town, "rows": rows},
-    ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+# Write the list into the page itself. Most AI crawlers don't run JavaScript,
+# so anything loaded later by a script is invisible to them.
+esc = html.escape
+stated = [(t, n) for t, n in by_town if t != "Not stated"]
+(a, an), (b, bn), (c, cn) = stated[:3]
+parts = {
+    "top": f"{esc(a)} gained the most ({an}), then {esc(b)} ({bn}) and {esc(c)} ({cn}).",
+    "bars": "".join(
+        f'\n<li><button type="button" data-town="{esc(t)}"><span>{esc(t)}</span><span class="track">'
+        f'<span class="bar" style="--v:{n / an:.4f}"></span><span>{n:,}</span></span></button></li>'
+        for t, n in stated[:15]) + "\n",
+    "rows": "".join("\n<tr>" + "".join(f"<td>{esc(v)}</td>" for v in r) + "</tr>" for r in rows) + "\n",
+}
+page = root / "docs/tracker.html"
+text = page.read_text(encoding="utf-8")
+for name, new in parts.items():
+    text, n = re.subn(rf"(<!--{name}-->).*?(<!--/{name}-->)", lambda m: m[1] + new + m[2], text, flags=re.S)
+    assert n == 1, f"{name} marker missing from tracker.html"
+page.write_text(text, encoding="utf-8", newline="\n")
 
 # A company name starting = + - @ would run as a formula in Excel.
 safe = lambda v: "'" + v if v.startswith(("=", "+", "-", "@")) else v
