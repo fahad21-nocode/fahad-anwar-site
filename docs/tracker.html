@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>New UK Skilled Worker sponsors, 24 December 2026</title>
+<meta name="description" content="Companies new to the Home Office Skilled Worker sponsor list, by town. Free CSV.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="sheet">
+  <header class="top">
+    <a class="name" href="./">Fahad Anwar</a>
+    <nav aria-label="Main"><a href="./">Home</a></nav>
+  </header>
+  <main>
+    <section class="field">
+      <p class="label">UK sponsor tracker <span>Data date: 24 December 2026</span></p>
+      <div>
+        <h1>New on the sponsor list</h1>
+        <p class="proof"><strong id="total">1,204</strong> organisations are on the Skilled Worker list dated 24 December 2026 and weren't on it on 26 November.</p>
+        <p>A licence means an organisation can sponsor. It doesn't mean it's hiring or will sponsor you. A renamed organisation can show up as new. Check the <a href="https://www.gov.uk/government/publications/register-of-licensed-sponsors-workers">official register on gov.uk</a> before you act.</p>
+        <p><a href="data/new-sponsors-2026-12-24.csv" download>Download all of them as CSV</a></p>
+        <noscript><p>The chart and search need JavaScript. The CSV has the same data.</p></noscript>
+      </div>
+    </section>
+    <section class="field">
+      <h2>By town <span>Top 15</span></h2>
+      <div>
+        <p>Pick a town to filter the list below.</p>
+        <ul class="bars" id="bars"></ul>
+      </div>
+    </section>
+    <section class="field">
+      <h2>Search the list</h2>
+      <div>
+        <div class="filters">
+          <label>Name, town or county <input type="search" id="q" autocomplete="off"></label>
+          <label>Town <select id="town"><option value="">All towns</option></select></label>
+        </div>
+        <p id="count" aria-live="polite">Loading the list.</p>
+        <table>
+          <thead><tr><th scope="col">Organisation</th><th scope="col">Town</th><th scope="col">County</th><th scope="col">Rating</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <button class="more" id="more" hidden>Show 50 more</button>
+      </div>
+    </section>
+  </main>
+</div>
+<footer>
+  <p>Contains public sector information licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>. Source: Home Office register of licensed sponsors. Towns appear as organisations registered them, with spacing, capitals and London variants tidied. <a href="https://github.com/fahad21-nocode/fahad-anwar-site">See the SQL</a>.</p>
+</footer>
+<script src="tracker.js"></script>
+</body>
+</html>
