@@ -96,3 +96,7 @@ pre.prompt { font: inherit; font-size: 1rem; }
 .steps li { padding: 3px 0; }
 .boxes + .row { margin-top: 18px; }
 .tools { margin-bottom: 18px; }
+.field > div > h3 { margin-top: 20px; }
+.field > div > h3:first-child { margin-top: 0; }
+ul.steps { list-style: square; }
+ul.steps ::marker { color: var(--form); }

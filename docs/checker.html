@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Free HR record check: find mistakes in employee data | Fahad Anwar</title>
-<meta name="description" content="Free HR data check. Choose a CSV of employee records and find leavers still paid, expired right to work, duplicates and more. Your file stays in your browser.">
+<title>HR data audit: free employee records check | Fahad Anwar</title>
+<meta name="description" content="Free HR data audit. Check a CSV of employee records for leavers still paid, expired right to work and duplicates. Your file stays in your browser.">
 <link rel="canonical" href="https://fahad21-nocode.github.io/fahad-anwar-site/checker.html">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://fahad21-nocode.github.io/fahad-anwar-site/checker.html">
@@ -21,25 +21,52 @@
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
- "@type": "WebApplication",
- "name": "HR record check",
- "url": "https://fahad21-nocode.github.io/fahad-anwar-site/checker.html",
- "description": "Free HR data check. Choose a CSV of employee records and find leavers still paid, expired right to work, duplicates and more. Your file stays in your browser.",
- "applicationCategory": "BusinessApplication",
- "operatingSystem": "Any",
- "isAccessibleForFree": true,
- "inLanguage": "en-GB",
- "offers": {
-  "@type": "Offer",
-  "price": "0",
-  "priceCurrency": "GBP"
- },
- "creator": {
-  "@type": "Person",
-  "@id": "https://fahad21-nocode.github.io/fahad-anwar-site/#fahad",
-  "name": "Fahad Anwar",
-  "url": "https://fahad21-nocode.github.io/fahad-anwar-site/"
- }
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "name": "HR data audit",
+   "url": "https://fahad21-nocode.github.io/fahad-anwar-site/checker.html",
+   "description": "Free HR data audit. Check a CSV of employee records for leavers still paid, expired right to work and duplicates. Your file stays in your browser.",
+   "applicationCategory": "BusinessApplication",
+   "operatingSystem": "Any",
+   "isAccessibleForFree": true,
+   "inLanguage": "en-GB",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "GBP"
+   },
+   "creator": {
+    "@type": "Person",
+    "@id": "https://fahad21-nocode.github.io/fahad-anwar-site/#fahad",
+    "name": "Fahad Anwar",
+    "url": "https://fahad21-nocode.github.io/fahad-anwar-site/"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://fahad21-nocode.github.io/fahad-anwar-site/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Projects",
+     "item": "https://fahad21-nocode.github.io/fahad-anwar-site/projects.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "HR data audit",
+     "item": "https://fahad21-nocode.github.io/fahad-anwar-site/checker.html"
+    }
+   ]
+  }
+ ]
 }
 </script>
 </head>
@@ -54,10 +81,10 @@
   </header>
   <main>
     <section class="field">
-      <p class="label">HR record check</p>
+      <p class="label">Free HR data audit</p>
       <div>
         <h1>Find the mistakes in your HR records</h1>
-        <p class="proof">Choose a CSV and see what's wrong with it: leavers still being paid, right to work that's run out, people entered twice. Your file stays in your browser.</p>
+        <p class="proof">This is a free HR data audit you can run yourself. Choose a CSV and see what's wrong with it: leavers still being paid, right to work that's run out, people entered twice. Your file stays in your browser.</p>
         <p class="row"><button class="button" type="button" id="go">Check the records</button>
           <label class="more">Use my own CSV<input class="hide" type="file" id="file" accept=".csv,text/csv"></label></p>
         <p><label class="short">Check as of<input type="date" id="asof" value="2026-12-24"></label></p>
@@ -103,6 +130,31 @@
     </section>
 
     <section class="field">
+      <h2>HR data audit checklist</h2>
+      <div>
+        <h3>Every month, before payroll</h3>
+        <ul class="steps">
+          <li>Compare this month's leavers with the payroll. Anyone in both needs stopping today.</li>
+          <li>List right to work dates that run out in the next three months, and book the follow-up checks.</li>
+          <li>List fixed term contracts that end in the next three months, and ask each manager what happens next.</li>
+        </ul>
+        <h3>Every three months</h3>
+        <ul class="steps">
+          <li>Look for the same person entered twice, and for IDs used more than once.</li>
+          <li>Fill in missing job titles, start dates and dates of birth.</li>
+          <li>Check that every manager still works there and that nobody reports to themselves.</li>
+          <li>Pick 20 records at random and compare them with the signed contracts.</li>
+        </ul>
+        <h3>When you find a mistake</h3>
+        <ul class="steps">
+          <li>Give each fix one owner and one date.</li>
+          <li>Note what it said before, what it says now and who changed it.</li>
+          <li>Ask how it got in. If the same mistake keeps coming back, fix the form it came from.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="field">
       <h2>Run it on your computer <span>Free, in Python</span></h2>
       <div>
         <p>It's one file with nothing else to install, and it works offline.</p>
@@ -120,6 +172,15 @@
         <p>Then ask in plain English:</p>
         <pre class="prompt">Check /full/path/to/records.csv with hr-check and tell me what to fix first.</pre>
         <p>The tool gives the agent employee IDs and leaves names out unless you ask for them. An agent that can open files could still read the CSV itself, so get your data protection lead's OK before you use real staff records.</p>
+      </div>
+    </section>
+    <section class="field">
+      <h2>More free HR tools</h2>
+      <div>
+        <dl class="facts">
+          <div><dt><a href="starter.html">New starter form</a></dt><dd>Type someone's details once and get four forms: HR, payroll, IT and their manager's.</dd></div>
+          <div><dt><a href="golive.html">HRIS go-live checklist</a></dt><dd>Plan a move to a new HR system and find out if you're ready.</dd></div>
+        </dl>
       </div>
     </section>
   </main>
