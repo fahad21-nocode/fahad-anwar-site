@@ -56,3 +56,4 @@ th, td { padding: 8px 10px 8px 0; border-bottom: 1px solid #b9d3c7; vertical-ali
   td { display: block; border: 0; padding: 0; }
   td:first-child { font-weight: 700; }
 }
+.facts + .after { margin-top: 16px; }

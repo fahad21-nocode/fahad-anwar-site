@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects and free HR tools | Fahad Anwar</title>
+<meta name="description" content="Free HR tools by Fahad Anwar: a new starter form, an HR record check, a go-live planner and an automation prompt. Plus the projects and tools behind them.">
+<link rel="canonical" href="https://fahad21-nocode.github.io/fahad-anwar-site/projects.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fahad21-nocode.github.io/fahad-anwar-site/projects.html">
+<meta property="og:title" content="Free HR tools you can use today">
+<meta property="og:description" content="A new starter form, an HR record check, a go-live planner and a prompt. No sign-up.">
+<meta property="og:image" content="https://fahad21-nocode.github.io/fahad-anwar-site/share-projects.png">
+<meta property="og:image:alt" content="Free HR tools you can use today.">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="demos.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "CollectionPage",
+ "@id": "https://fahad21-nocode.github.io/fahad-anwar-site/projects.html",
+ "url": "https://fahad21-nocode.github.io/fahad-anwar-site/projects.html",
+ "name": "Projects and free HR tools",
+ "description": "Free HR tools by Fahad Anwar: a new starter form, an HR record check, a go-live planner and an automation prompt. Plus the projects and tools behind them.",
+ "inLanguage": "en-GB",
+ "isPartOf": {
+  "@id": "https://fahad21-nocode.github.io/fahad-anwar-site/#site"
+ },
+ "author": {
+  "@type": "Person",
+  "@id": "https://fahad21-nocode.github.io/fahad-anwar-site/#fahad",
+  "name": "Fahad Anwar",
+  "url": "https://fahad21-nocode.github.io/fahad-anwar-site/"
+ },
+ "hasPart": [
+  {
+   "@type": "WebApplication",
+   "name": "New starter form",
+   "url": "https://fahad21-nocode.github.io/fahad-anwar-site/starter.html"
+  },
+  {
+   "@type": "WebApplication",
+   "name": "HR record check",
+   "url": "https://fahad21-nocode.github.io/fahad-anwar-site/checker.html"
+  },
+  {
+   "@type": "WebApplication",
+   "name": "HR system go-live check",
+   "url": "https://fahad21-nocode.github.io/fahad-anwar-site/golive.html"
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<div class="sheet">
+  <header class="top">
+    <a class="name" href="./">Fahad Anwar</a>
+    <nav aria-label="Main">
+      <a href="./">Home</a>
+      <a href="tracker.html">Sponsor tracker</a>
+    </nav>
+  </header>
+  <main>
+    <section class="field">
+      <p class="label">Projects</p>
+      <div>
+        <h1>Free HR tools you can use today</h1>
+        <p class="proof">They come from work I've done in HR and recruitment, and from my MBA in Project Management. Open one and use it. You don't need an account.</p>
+      </div>
+    </section>
+
+    <section class="field">
+      <h2>Use one now</h2>
+      <div>
+        <div class="demo">
+          <h3><a href="starter.html">New starter form</a></h3>
+          <p>Type someone's details once. You get the HR record, the payroll form, the IT request and the manager's checklist, with UK deadlines worked out.</p>
+          <p class="note">Also free to download as an n8n workflow.</p>
+        </div>
+        <div class="demo">
+          <h3><a href="checker.html">HR record check</a></h3>
+          <p>Give it a CSV of employee records and it finds leavers still being paid, right to work that's run out, people entered twice and more. It runs 13 checks.</p>
+          <p class="note">Also free as a Python file, which an AI agent can use as an MCP tool.</p>
+        </div>
+        <div class="demo">
+          <h3><a href="golive.html">Go-live check</a></h3>
+          <p>Moving to a new HR or payroll system? Plan it, see which delays matter and get a straight answer on whether to go live.</p>
+          <p class="note">Downloads as a spreadsheet file.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="field">
+      <h2>A prompt to try <span>For Claude, ChatGPT, Gemini or Copilot</span></h2>
+      <div>
+        <p>Paste this into the AI you already use. It asks about your week and helps you pick the first task to automate.</p>
+        <pre class="prompt" id="prompt">Help me find one task at work that's worth automating.
+
+Ask me these questions one at a time and wait for each answer:
+1. What's my job, and which apps do I use most?
+2. What did I do more than twice last week that felt the same each time?
+3. For each of those: how often, how many minutes, and what happens if it goes wrong?
+4. Where does the information come from, and where does it end up?
+5. Which steps need my judgement or someone's sign-off?
+
+Then show me a table with each task, its minutes a week, how easy it is to automate and what could go wrong. Work out the minutes from my answers. If I didn't give you a number, ask me for it.
+
+Pick the one task to do first and tell me why. Describe the automation in plain steps: what starts it, what it does, who checks it and what happens when it fails. Suggest a free or open-source tool before a paid one, and tell me which steps should stay with a person.
+
+Don't ask for anyone's name, pay or other personal details. If I paste some in, tell me to take them out.</pre>
+        <p><button class="more" type="button" id="copy">Copy the prompt</button></p>
+      </div>
+    </section>
+
+    <section class="field">
+      <h2>More I've built</h2>
+      <div>
+        <dl class="facts">
+          <div><dt>OnboardTrack</dt><dd><a href="https://onboard-track.vercel.app/">An app that tracks each new hire's checklist</a> and shows what's overdue. Built with React and TypeScript.</dd></div>
+          <div><dt>Sponsor tracker</dt><dd><a href="tracker.html">1,204 organisations new to the UK Skilled Worker list</a>, searchable by town. Built with Python and SQL.</dd></div>
+          <div><dt>Sponsor checker</dt><dd><a href="https://github.com/fahad21-nocode/visa-job-hunt">A Python tool that matches employers to the Home Office list</a>, even when the trading name is different.</dd></div>
+          <div><dt>Job-search bot</dt><dd>It read 3,492 adverts in one night and kept 15. It runs on my laptop.</dd></div>
+          <div><dt>The Pipeline</dt><dd>A step-by-step job search system you paste into an AI assistant. I launched it on Gumroad.</dd></div>
+          <div><dt>MCP server</dt><dd>A set of tools and data that Claude can use directly.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="field">
+      <h2>Working on now</h2>
+      <div>
+        <dl class="facts">
+          <div><dt>Pantry Remix</dt><dd>Paste a recipe video and photograph your fridge. You get the recipe changed to use what you have.</dd></div>
+          <div><dt>Video editor</dt><dd>It edits my short videos from plain-English instructions, offline, with AI models on my own laptop.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="field">
+      <h2>What I build with</h2>
+      <div>
+        <p>I look for a free or open-source tool first and pay when the work needs it.</p>
+        <table class="tools">
+          <thead><tr><th scope="col">Tool</th><th scope="col">What I've used it for</th><th scope="col">Cost</th></tr></thead>
+          <tbody>
+            <tr><td>Python</td><td>PeopleStack automations, the record check and the sponsor checker</td><td>Open source</td></tr>
+            <tr><td>Activepieces</td><td>Connecting apps so nobody retypes</td><td>Open source, with paid extras</td></tr>
+            <tr><td>OpenCode</td><td>The AI coding tool I built my automations with</td><td>Open source</td></tr>
+            <tr><td>Ollama</td><td>Running AI models on my own laptop</td><td>Open source</td></tr>
+            <tr><td>DuckDB</td><td>The SQL behind the sponsor tracker</td><td>Open source</td></tr>
+            <tr><td>Scrapling and Crawl4AI</td><td>Reading careers pages for my job-search bot</td><td>Open source</td></tr>
+            <tr><td>Git</td><td>Keeping track of every change I make</td><td>Open source</td></tr>
+            <tr><td>n8n</td><td>Connecting apps, including the new starter workflow</td><td>Free to run yourself</td></tr>
+            <tr><td>GitHub Pages</td><td>Hosting this site</td><td>Free</td></tr>
+            <tr><td>Claude API</td><td>AI steps inside automations</td><td>Paid</td></tr>
+            <tr><td>Zapier and Make</td><td>Connecting apps</td><td>Paid, with free plans</td></tr>
+            <tr><td>Power Apps and Copilot Studio</td><td>Things I built at TfL</td><td>Paid</td></tr>
+            <tr><td>SAP SuccessFactors</td><td>Employee records at Amazon, HR lookups and changes at TfL</td><td>Paid</td></tr>
+            <tr><td>Workday</td><td>Starters, job changes and leavers</td><td>Paid</td></tr>
+            <tr><td>Ashby</td><td>Setting up hiring pipelines, interview plans and scorecards</td><td>Paid</td></tr>
+            <tr><td>Zendesk and Salesforce</td><td>Tickets, cases and customer records</td><td>Paid</td></tr>
+          </tbody>
+        </table>
+        <p>I build with AI coding tools. I decide what the thing should do, then test it until it does.</p>
+        <p class="pen">Ask me to hand-write CSS and we'll both have a long day.</p>
+      </div>
+    </section>
+
+    <section class="field">
+      <h2>What I want to do next</h2>
+      <div>
+        <p>I'm looking for a role in HR systems or people operations, in London or remote. I'd like to help a team move to a new system, clean up its records or fix how people join and leave.</p>
+        <p>I also want to keep building small, free tools like these. If your team needs one, tell me what it should do.</p>
+        <p><a class="button" href="https://www.linkedin.com/in/fahad-anwar21">Message me on LinkedIn</a></p>
+      </div>
+    </section>
+  </main>
+</div>
+<script src="projects.js"></script>
+</body>
+</html>

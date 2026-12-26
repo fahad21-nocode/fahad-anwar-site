@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free HR system go-live planner and checklist | Fahad Anwar</title>
+<meta name="description" content="Free go-live planner for a new HR or payroll system. Set your dates, see the critical path, score your progress and get a clear go or wait.">
+<link rel="canonical" href="https://fahad21-nocode.github.io/fahad-anwar-site/golive.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fahad21-nocode.github.io/fahad-anwar-site/golive.html">
+<meta property="og:title" content="Is your HR system ready to go live?">
+<meta property="og:description" content="Set your dates, tick what&#x27;s done and get a go or a wait, with a note you can send. Free.">
+<meta property="og:image" content="https://fahad21-nocode.github.io/fahad-anwar-site/share-golive.png">
+<meta property="og:image:alt" content="Is your HR system ready to go live?">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="demos.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "HR system go-live check",
+ "url": "https://fahad21-nocode.github.io/fahad-anwar-site/golive.html",
+ "description": "Free go-live planner for a new HR or payroll system. Set your dates, see the critical path, score your progress and get a clear go or wait.",
+ "applicationCategory": "BusinessApplication",
+ "operatingSystem": "Any",
+ "isAccessibleForFree": true,
+ "inLanguage": "en-GB",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "GBP"
+ },
+ "creator": {
+  "@type": "Person",
+  "@id": "https://fahad21-nocode.github.io/fahad-anwar-site/#fahad",
+  "name": "Fahad Anwar",
+  "url": "https://fahad21-nocode.github.io/fahad-anwar-site/"
+ }
+}
+</script>
+</head>
+<body>
+<div class="sheet">
+  <header class="top">
+    <a class="name" href="./">Fahad Anwar</a>
+    <nav aria-label="Main">
+      <a href="./">Home</a>
+      <a href="projects.html">Projects</a>
+    </nav>
+  </header>
+  <main>
+    <section class="field">
+      <p class="label">Go-live check</p>
+      <div>
+        <h1>Is your HR system ready to go live?</h1>
+        <p class="proof">Tick what's done, score the work so far and set your dates. You get a go or a wait, and a note you can send to whoever's asking.</p>
+        <p class="note">It's filled in with a made-up company. Change it to match yours. Nothing is saved, so download your plan before you close the page.</p>
+        <noscript><p>This planner needs JavaScript.</p></noscript>
+      </div>
+    </section>
+
+    <section class="field">
+      <h2>The answer</h2>
+      <div>
+        <div aria-live="polite">
+          <p class="verdict" id="verdict">Wait</p>
+          <p><strong id="score"></strong></p>
+          <p id="why"></p>
+        </div>
+        <p><button class="more" type="button" id="copy">Copy this decision</button></p>
+      </div>
+    </section>
+
+    <section class="field">
+      <h2>Must-haves <span>One gap means wait</span></h2>
+      <div>
+        <div class="stops">
+          <label><input type="checkbox" id="x-pay">The second practice payroll run is signed off</label>
+          <label><input type="checkbox" id="x-fault" checked>No serious faults are open from testing</label>
+          <label><input type="checkbox" id="x-legal" checked>The legal payroll reports are checked</label>
+          <label><input type="checkbox" id="x-back" checked>We have tested a way back to the old system</label>
+        </div>
+      </div>
+    </section>
+
+    <section class="field">
+      <h2>How it's going</h2>
+      <div>
+        <div class="scores">
+          <label>System set up<input type="range" id="s-build" min="0" max="100" step="5" value="95"><output id="o-build">95%</output></label>
+          <label>Records moved cleanly<input type="range" id="s-data" min="0" max="100" step="5" value="85"><output id="o-data">85%</output></label>
+          <label>Testing passed<input type="range" id="s-test" min="0" max="100" step="5" value="90"><output id="o-test">90%</output></label>
+          <label>Risks under control<input type="range" id="s-risk" min="0" max="100" step="5" value="70"><output id="o-risk">70%</output></label>
+          <label>On time, from the plan<input type="range" id="time" min="0" max="100" value="100" disabled><output id="o-time">100%</output></label>
+        </div>
+      </div>
+    </section>
+
+    <section class="field wide">
+      <h2>The plan <span>Rename any step</span></h2>
+      <div>
+        <p class="big" id="effect" aria-live="polite"></p>
+        <p><label class="short">Project starts<input type="date" id="begin"></label></p>
+        <ul class="key">
+          <li><i class="path"></i>No spare time</li>
+          <li><i></i>Has spare time</li>
+          <li><i class="late"></i>Longer than planned</li>
+        </ul>
+        <ul class="plan" id="plan"></ul>
+        <p class="row"><button class="more" type="button" id="keep">Make this the plan</button>
+          <button class="more" type="button" id="save">Download the plan</button>
+          <button class="more" type="button" id="undo">Start again</button></p>
+      </div>
+    </section>
+
+    <section class="field">
+      <h2>How it works</h2>
+      <div>
+        <p>The solid bars are the critical path. If one of those steps runs a week late, go-live is a week late. Add a week to the reports, then to the old records, and you'll see the difference.</p>
+        <p>The score is 25% clean records, 20% each for setup, testing and being on time, and 15% for risks. The pass mark is 75. A must-have beats the score every time, because good marks elsewhere won't pay anyone if payroll is wrong.</p>
+        <p>The weights and the pass mark are my choices. Agree your own before the go-live meeting, while everyone's still calm.</p>
+        <p>This is the go-live part of Meridian, my HR system rollout project. It's where my MBA in Project Management meets my HR systems work.</p>
+      </div>
+    </section>
+  </main>
+</div>
+<script src="golive.js"></script>
+</body>
+</html>

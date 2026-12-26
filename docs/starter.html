@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free new starter form: type it once, fill in four | Fahad Anwar</title>
+<meta name="description" content="Free new starter form for UK employers. Type the details once and get the HR record, payroll form, IT request and manager checklist, with dates worked out.">
+<link rel="canonical" href="https://fahad21-nocode.github.io/fahad-anwar-site/starter.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fahad21-nocode.github.io/fahad-anwar-site/starter.html">
+<meta property="og:title" content="Type a new starter once. Four forms fill themselves in.">
+<meta property="og:description" content="HR, payroll, IT and the manager each get their own version. Free, with no sign-up.">
+<meta property="og:image" content="https://fahad21-nocode.github.io/fahad-anwar-site/share-starter.png">
+<meta property="og:image:alt" content="Type a new starter once.">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="demos.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "New starter form",
+ "url": "https://fahad21-nocode.github.io/fahad-anwar-site/starter.html",
+ "description": "Free new starter form for UK employers. Type the details once and get the HR record, payroll form, IT request and manager checklist, with dates worked out.",
+ "applicationCategory": "BusinessApplication",
+ "operatingSystem": "Any",
+ "isAccessibleForFree": true,
+ "inLanguage": "en-GB",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "GBP"
+ },
+ "creator": {
+  "@type": "Person",
+  "@id": "https://fahad21-nocode.github.io/fahad-anwar-site/#fahad",
+  "name": "Fahad Anwar",
+  "url": "https://fahad21-nocode.github.io/fahad-anwar-site/"
+ }
+}
+</script>
+</head>
+<body>
+<div class="sheet">
+  <header class="top">
+    <a class="name" href="./">Fahad Anwar</a>
+    <nav aria-label="Main">
+      <a href="./">Home</a>
+      <a href="projects.html">Projects</a>
+    </nav>
+  </header>
+  <main>
+    <section class="field">
+      <p class="label">New starter form</p>
+      <div>
+        <h1>Type a new starter once</h1>
+        <p class="proof">Fill in the boxes. HR, payroll, IT and the manager each get their own version, with the dates worked out. Copy each one into an email or a ticket.</p>
+        <p class="note">Amara is made up, so type over everything. Nothing here is saved or sent.</p>
+        <noscript><p>This form needs JavaScript. You can still download the n8n version below.</p></noscript>
+      </div>
+    </section>
+
+    <section class="field wide">
+      <h2>Their details</h2>
+      <div>
+        <form id="form" class="boxes">
+          <label>First name<input id="first" name="first" autocomplete="off" value="Amara"></label>
+          <label>Last name<input id="last" name="last" autocomplete="off" value="Osei"></label>
+          <label>Job title<input id="job" name="job" autocomplete="off" value="Payroll Officer"></label>
+          <label>Team<select id="team" name="team"><option>Finance</option><option>People team</option><option>Operations</option><option>Sales</option></select></label>
+          <label>Manager<input id="manager" name="manager" autocomplete="off" value="Daniel Price"></label>
+          <label>Based<select id="base" name="base"><option>London office</option><option>Home</option></select></label>
+          <label>Start date<input id="start" name="start" autocomplete="off" type="date"></label>
+          <label>Contract<select id="contract" name="contract"><option>Permanent</option><option>Fixed term</option></select></label>
+          <label id="endBox" hidden>Contract ends<input id="end" name="end" autocomplete="off" type="date"></label>
+          <label>Hours a week<input id="hours" name="hours" autocomplete="off" type="number" min="1" max="80" step="0.5" value="37.5"></label>
+          <label>Yearly salary in £<input id="salary" name="salary" autocomplete="off" type="number" min="1" step="500" value="32000"></label>
+          <label>Right to work<select id="rtw" name="rtw"><option>Permanent</option><option>Time-limited</option></select></label>
+          <label id="rtwBox" hidden>Right to work runs out<input id="rtwEnd" name="rtwEnd" autocomplete="off" type="date"></label>
+          <label>Company email ending<input id="mail" name="mail" autocomplete="off" value="example.com"></label>
+        </form>
+        <p class="row"><button class="more" type="button" id="break">Show me one with mistakes</button> <button class="more" type="button" id="reset">Start again</button></p>
+      </div>
+    </section>
+
+    <section class="field">
+      <h2>Checks</h2>
+      <div aria-live="polite">
+        <p><strong id="state"></strong></p>
+        <ul class="checks" id="checks"></ul>
+      </div>
+    </section>
+
+    <section class="field wide">
+      <h2>The four forms</h2>
+      <div>
+        <div class="slips">
+          <section class="slip"><header><h3>HR record</h3><button type="button" data-copy="hr" aria-label="Copy HR record">Copy</button></header><dl id="hr"></dl></section>
+          <section class="slip"><header><h3>Payroll</h3><button type="button" data-copy="pay" aria-label="Copy Payroll">Copy</button></header><dl id="pay"></dl></section>
+          <section class="slip"><header><h3>IT request</h3><button type="button" data-copy="it" aria-label="Copy IT request">Copy</button></header><dl id="it"></dl></section>
+          <section class="slip"><header><h3>Manager checklist</h3><button type="button" data-copy="boss" aria-label="Copy Manager checklist">Copy</button></header><dl id="boss"></dl></section>
+        </div>
+        <p class="pen" id="tally"></p>
+      </div>
+    </section>
+
+    <section class="field">
+      <h2>Run it for real <span>Free, in n8n</span></h2>
+      <div>
+        <p>This is the same form as a workflow for n8n, a tool that connects your apps. You can run n8n free on your own computer.</p>
+        <ol class="steps">
+          <li>Download the workflow.</li>
+          <li>In n8n, open a new workflow and choose Import from File.</li>
+          <li>Press Execute workflow to run it with a made-up person.</li>
+          <li>Connect the last four boxes to your own email, spreadsheet or HR system.</li>
+        </ol>
+        <p><a class="button" href="files/new-starter-n8n.json" download>Download the n8n workflow</a></p>
+        <p class="note">Tested in n8n 2.50. It doesn't need any accounts or AI until you connect your own.</p>
+      </div>
+    </section>
+
+    <section class="field">
+      <h2>Where the dates come from</h2>
+      <div>
+        <p>UK employers have to <a href="https://www.gov.uk/check-job-applicant-right-to-work">check someone's right to work</a> before they employ them, give them their <a href="https://www.gov.uk/employment-contracts-and-conditions/written-statement-of-employment-particulars">main written terms</a> on the first day and <a href="https://www.thepensionsregulator.gov.uk/employers/new-employers/im-an-employer-who-has-to-provide-a-pension/write-to-your-staff">write to them about their pension</a> within six weeks.</p>
+        <p>The pay check uses the National Living Wage for people aged 21 or over: £12.71 an hour, then <a href="https://www.gov.uk/government/publications/minimum-wage-rates-for-2027">£13.21 from April 2027</a>. Younger people and apprentices have lower rates.</p>
+        <p>The first month's pay is split by calendar days. Some payrolls do it another way, so check yours. The laptop, catch-up and review dates are my suggestions.</p>
+      </div>
+    </section>
+  </main>
+</div>
+<script src="starter.js"></script>
+</body>
+</html>

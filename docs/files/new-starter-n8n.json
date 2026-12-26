@@ -1,0 +1,364 @@
+{
+  "name": "New starter, typed once",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "New starter",
+        "formDescription": "Fill this in once. HR, payroll, IT and the manager each get their own version.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "First name",
+              "fieldType": "text",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Last name",
+              "fieldType": "text",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Job title",
+              "fieldType": "text",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Team",
+              "fieldType": "dropdown",
+              "requiredField": true,
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Finance"
+                  },
+                  {
+                    "option": "People team"
+                  },
+                  {
+                    "option": "Operations"
+                  },
+                  {
+                    "option": "Sales"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "Manager",
+              "fieldType": "text",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Based",
+              "fieldType": "dropdown",
+              "requiredField": true,
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "London office"
+                  },
+                  {
+                    "option": "Home"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "Start date",
+              "fieldType": "date",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Contract",
+              "fieldType": "dropdown",
+              "requiredField": true,
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Permanent"
+                  },
+                  {
+                    "option": "Fixed term"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "Contract ends",
+              "fieldType": "date"
+            },
+            {
+              "fieldLabel": "Hours a week",
+              "fieldType": "number",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Yearly salary",
+              "fieldType": "number",
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "form",
+      "name": "New starter form",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "new-starter-form"
+    },
+    {
+      "parameters": {},
+      "id": "manual",
+      "name": "Try it now",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// A made-up starter. The start date is always a Monday at least three weeks away.\nlet d = new Date(Date.now() + 21 * 864e5);\nwhile (d.getUTCDay() !== 1) d = new Date(+d + 864e5);\nreturn [{ json: {\n  'First name': 'Amara', 'Last name': 'Osei', 'Job title': 'Payroll Officer', 'Team': 'Finance', 'Manager': 'Daniel Price',\n  'Based': 'London office', 'Start date': d.toISOString().slice(0, 10), 'Contract': 'Permanent', 'Contract ends': '',\n  'Hours a week': 37.5, 'Yearly salary': 32000,\n} }];"
+      },
+      "id": "sample",
+      "name": "Made-up starter",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Works for the form and for the made-up starter.\nconst f = $input.first().json;\nconst get = (...names) => { for (const n of names) if (f[n] !== undefined && f[n] !== null && f[n] !== '') return String(f[n]).trim(); return ''; };\nconst p = {\n  first: get('First name'), last: get('Last name'), job: get('Job title'), team: get('Team'),\n  manager: get('Manager'), base: get('Based'), start: get('Start date').slice(0, 10), contract: get('Contract'),\n  end: get('Contract ends').slice(0, 10), hours: Number(get('Hours a week')), salary: Number(get('Yearly salary').replace(/[£,]/g, '')),\n};\n\nconst problems = [];\nfor (const [key, label] of [['first', 'first name'], ['last', 'last name'], ['job', 'job title'], ['manager', 'manager']])\n  if (!p[key]) problems.push(`The ${label} is missing.`);\nconst start = p.start ? new Date(p.start + 'T00:00:00Z') : null;\nif (!start || isNaN(start)) problems.push('The start date is missing.');\nelse {\n  if (start < new Date(new Date().toISOString().slice(0, 10))) problems.push('The start date has already passed.');\n  if (start.getUTCDay() % 6 === 0) problems.push('The start date is a weekend.');\n}\nif (p.contract === 'Fixed term') {\n  if (!p.end) problems.push(\"It's a fixed term contract with no end date.\");\n  else if (p.end <= p.start) problems.push('The contract ends before it starts.');\n}\nif (!(p.hours > 0)) problems.push('The weekly hours are missing.');\nelse if (p.hours > 48) problems.push(\"That's over 48 hours a week. They'd have to agree in writing to opt out of the limit.\");\nif (!(p.salary > 0)) problems.push('The salary is missing.');\nelse if (p.hours > 0) {\n  // National Living Wage, age 21 and over, from GOV.UK. Add the new rate each April.\n  const rates = [['2026-04-01', '2027-03-31', 12.71], ['2027-04-01', '2028-03-31', 13.21]];\n  const rate = rates.find(([from, to]) => p.start >= from && p.start <= to);\n  const hourly = p.salary / 52 / p.hours;\n  if (rate && hourly < rate[2]) problems.push(`£${hourly.toFixed(2)} an hour is below the National Living Wage of £${rate[2]} for anyone 21 or over.`);\n}\nreturn [{ json: { ...p, name: [p.first, p.last].filter(Boolean).join(' '), problems, problemCount: problems.length } }];"
+      },
+      "id": "check",
+      "name": "Check it",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        440,
+        120
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "c1",
+              "leftValue": "={{ $json.problemCount }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "if",
+      "name": "Any problems?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        660,
+        120
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const p = $input.first().json;\nreturn p.problems.map(problem => ({ json: { name: p.name, problem } }));"
+      },
+      "id": "fix",
+      "name": "Fix these first",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        920,
+        -120
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const p = $input.first().json;\nconst DAY = 864e5;\nconst start = new Date(p.start + 'T00:00:00Z');\nconst plus = (d, n) => new Date(+d + n * DAY);\nconst iso = d => d.toISOString().slice(0, 10);\nconst workingDaysBefore = (d, n) => { while (n > 0) { d = plus(d, -1); if (d.getUTCDay() % 6) n--; } return d; };\nreturn [{ json: {\n  form: 'HR record', name: p.name, jobTitle: p.job, team: p.team, manager: p.manager, based: p.base,\n  startDate: p.start, contract: p.contract, contractEnds: p.end || null, hoursAWeek: p.hours,\n} }];"
+      },
+      "id": "hr",
+      "name": "HR record",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        920,
+        60
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const p = $input.first().json;\nconst DAY = 864e5;\nconst start = new Date(p.start + 'T00:00:00Z');\nconst plus = (d, n) => new Date(+d + n * DAY);\nconst iso = d => d.toISOString().slice(0, 10);\nconst workingDaysBefore = (d, n) => { while (n > 0) { d = plus(d, -1); if (d.getUTCDay() % 6) n--; } return d; };\nconst monthly = p.salary / 12;\nconst days = new Date(Date.UTC(start.getUTCFullYear(), start.getUTCMonth() + 1, 0)).getUTCDate();\nreturn [{ json: {\n  form: 'Payroll', name: p.name, startDate: p.start, yearlySalary: p.salary, monthlyPay: Math.round(monthly * 100) / 100,\n  firstMonthPay: Math.round(monthly * (days - start.getUTCDate() + 1) / days * 100) / 100,\n  stopPayAfter: p.end || null, stillNeeded: 'Bank details, P45',\n} }];"
+      },
+      "id": "pay",
+      "name": "Payroll",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        920,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const p = $input.first().json;\nconst DAY = 864e5;\nconst start = new Date(p.start + 'T00:00:00Z');\nconst plus = (d, n) => new Date(+d + n * DAY);\nconst iso = d => d.toISOString().slice(0, 10);\nconst workingDaysBefore = (d, n) => { while (n > 0) { d = plus(d, -1); if (d.getUTCDay() % 6) n--; } return d; };\nconst slug = s => s.normalize('NFD').replace(/[^a-zA-Z]/g, '').toLowerCase();\nreturn [{ json: {\n  form: 'IT request', name: p.name, email: `${slug(p.first)}.${slug(p.last)}@example.com`, team: p.team,\n  kit: p.base === 'Home' ? 'Laptop, screen and headset, sent home' : 'Laptop and a door pass',\n  orderBy: iso(workingDaysBefore(start, 10)), readyBy: iso(workingDaysBefore(start, 1)), closeAccount: p.end || null,\n} }];"
+      },
+      "id": "it",
+      "name": "IT request",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        920,
+        420
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const p = $input.first().json;\nconst DAY = 864e5;\nconst start = new Date(p.start + 'T00:00:00Z');\nconst plus = (d, n) => new Date(+d + n * DAY);\nconst iso = d => d.toISOString().slice(0, 10);\nconst workingDaysBefore = (d, n) => { while (n > 0) { d = plus(d, -1); if (d.getUTCDay() % 6) n--; } return d; };\nconst review = new Date(Date.UTC(start.getUTCFullYear(), start.getUTCMonth() + 4, 0));\nreview.setUTCDate(Math.min(start.getUTCDate(), review.getUTCDate()));\nconst reviewDay = review.getUTCDay() % 6 ? review : workingDaysBefore(review, 1);\nreturn [{ json: {\n  form: 'Manager checklist', manager: p.manager, newPerson: `${p.name}, ${p.job}`,\n  rightToWorkCheckedBy: iso(workingDaysBefore(start, 1)), writtenTermsGivenBy: p.start,\n  firstCatchUp: iso(plus(start, 7)), pensionLetterSentBy: iso(plus(start, 42)), threeMonthReviewBy: iso(reviewDay),\n} }];"
+      },
+      "id": "boss",
+      "name": "Manager checklist",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        920,
+        600
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## New starter, typed once\nBy Fahad Anwar\n\n1. Press **Execute workflow** on **Try it now** to run it with a made-up person.\n2. To use the real form, open **New starter form** and copy its URL.\n3. Swap the four boxes on the right for your own apps.\n\nNo accounts or AI needed. fahad21-nocode.github.io/fahad-anwar-site/starter.html",
+        "width": 420,
+        "height": 260
+      },
+      "id": "How to use this",
+      "name": "How to use this",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -20,
+        -300
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Connect your apps here\nAdd a node after each box, such as Google Sheets, Outlook, Slack or your HR system.",
+        "width": 300,
+        "height": 180
+      },
+      "id": "Connect your apps here",
+      "name": "Connect your apps here",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1140,
+        60
+      ]
+    }
+  ],
+  "connections": {
+    "New starter form": {
+      "main": [
+        [
+          {
+            "node": "Check it",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Try it now": {
+      "main": [
+        [
+          {
+            "node": "Made-up starter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Made-up starter": {
+      "main": [
+        [
+          {
+            "node": "Check it",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check it": {
+      "main": [
+        [
+          {
+            "node": "Any problems?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Any problems?": {
+      "main": [
+        [
+          {
+            "node": "Fix these first",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "HR record",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Payroll",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "IT request",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Manager checklist",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false,
+  "pinData": {}
+}

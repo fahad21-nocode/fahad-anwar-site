@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free HR record check: find mistakes in employee data | Fahad Anwar</title>
+<meta name="description" content="Free HR data check. Choose a CSV of employee records and find leavers still paid, expired right to work, duplicates and more. Your file stays in your browser.">
+<link rel="canonical" href="https://fahad21-nocode.github.io/fahad-anwar-site/checker.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fahad21-nocode.github.io/fahad-anwar-site/checker.html">
+<meta property="og:title" content="Find the mistakes in your HR records">
+<meta property="og:description" content="Leavers still being paid, right to work that has run out, people entered twice. Free, and your file stays in your browser.">
+<meta property="og:image" content="https://fahad21-nocode.github.io/fahad-anwar-site/share-checker.png">
+<meta property="og:image:alt" content="Find the mistakes in your HR records.">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="demos.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "HR record check",
+ "url": "https://fahad21-nocode.github.io/fahad-anwar-site/checker.html",
+ "description": "Free HR data check. Choose a CSV of employee records and find leavers still paid, expired right to work, duplicates and more. Your file stays in your browser.",
+ "applicationCategory": "BusinessApplication",
+ "operatingSystem": "Any",
+ "isAccessibleForFree": true,
+ "inLanguage": "en-GB",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "GBP"
+ },
+ "creator": {
+  "@type": "Person",
+  "@id": "https://fahad21-nocode.github.io/fahad-anwar-site/#fahad",
+  "name": "Fahad Anwar",
+  "url": "https://fahad21-nocode.github.io/fahad-anwar-site/"
+ }
+}
+</script>
+</head>
+<body>
+<div class="sheet">
+  <header class="top">
+    <a class="name" href="./">Fahad Anwar</a>
+    <nav aria-label="Main">
+      <a href="./">Home</a>
+      <a href="projects.html">Projects</a>
+    </nav>
+  </header>
+  <main>
+    <section class="field">
+      <p class="label">HR record check</p>
+      <div>
+        <h1>Find the mistakes in your HR records</h1>
+        <p class="proof">Choose a CSV and see what's wrong with it: leavers still being paid, right to work that's run out, people entered twice. Your file stays in your browser.</p>
+        <p class="row"><button class="button" type="button" id="go">Check the records</button>
+          <label class="more">Use my own CSV<input class="hide" type="file" id="file" accept=".csv,text/csv"></label></p>
+        <p><label class="short">Check as of<input type="date" id="asof" value="2026-12-24"></label></p>
+        <p>Not sure how to lay yours out? <a href="data/sample-hr-records.csv" download>Download the sample file</a> and copy its columns.</p>
+        <noscript><p>The check needs JavaScript. You can still download the Python version below.</p></noscript>
+      </div>
+    </section>
+
+    <section class="field wide">
+      <h2>What's wrong</h2>
+      <div>
+        <p class="big" id="result" aria-live="polite">Not checked yet.</p>
+        <div id="after" hidden>
+          <p><label class="short">Show<select id="only"></select></label></p>
+          <table class="found">
+            <thead><tr><th scope="col">Who</th><th scope="col">Problem</th><th scope="col">When</th></tr></thead>
+            <tbody id="found"></tbody>
+          </table>
+          <p><button class="more" type="button" id="save">Download all the problems</button></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="field wide">
+      <h2>The records <span id="size"></span></h2>
+      <div>
+        <div class="scroll" tabindex="0" role="region" aria-label="Employee records">
+          <table>
+            <thead><tr><th scope="col">ID</th><th scope="col">First name</th><th scope="col">Last name</th><th scope="col">Born</th><th scope="col">Job title</th><th scope="col">Manager</th><th scope="col">Started</th><th scope="col">Contract</th><th scope="col">Contract ends</th><th scope="col">Left</th><th scope="col">On payroll</th><th scope="col">Right to work ends</th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="field">
+      <h2>What it checks</h2>
+      <div>
+        <p>Fix today: leavers still on the payroll, right to work that's run out, and fixed term contracts that ended with nobody deciding what happens next.</p>
+        <p>Fix this week: an ID used twice, the same person entered twice, missing details, impossible dates, fixed term contracts with no end date, people who left before they started, anyone under 16 on their first day, and managers who have left, don't exist or report to each other in a loop.</p>
+        <p>At Amazon I looked after 500+ employee records, and my checks caught wrong dates, missing documents and duplicates. Those are the reason this exists.</p>
+      </div>
+    </section>
+
+    <section class="field">
+      <h2>Run it on your computer <span>Free, in Python</span></h2>
+      <div>
+        <p>It's one file with nothing else to install, and it works offline.</p>
+        <pre>python hr_check.py records.csv</pre>
+        <p><a class="button" href="files/hr_check.py" download>Download hr_check.py</a></p>
+        <p class="note">Needs Python 3.9 or later. On a Mac, type python3 instead of python.</p>
+      </div>
+    </section>
+
+    <section class="field">
+      <h2>Give it to an AI agent <span>As an MCP tool</span></h2>
+      <div>
+        <p>The same file works as a tool for Claude and other AI agents that use MCP. In Claude Code, add it once:</p>
+        <pre>claude mcp add hr-check -- python /full/path/to/hr_check.py --mcp</pre>
+        <p>Then ask in plain English:</p>
+        <pre class="prompt">Check /full/path/to/records.csv with hr-check and tell me what to fix first.</pre>
+        <p>The tool gives the agent employee IDs and leaves names out unless you ask for them. An agent that can open files could still read the CSV itself, so get your data protection lead's OK before you use real staff records.</p>
+      </div>
+    </section>
+  </main>
+</div>
+<script src="checker.js"></script>
+</body>
+</html>
