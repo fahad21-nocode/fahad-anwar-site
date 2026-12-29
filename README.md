@@ -17,6 +17,7 @@ The free tools on the projects page:
 - `docs/checker.html`: thirteen checks on a CSV of employee records. `docs/files/hr_check.py` runs the same checks
   in Python, and works as an MCP tool for AI agents with `--mcp`.
 - `docs/golive.html`: a go-live planner with a critical path and a go or wait decision.
+- `docs/job-search.html`: a prompt for job hunters that finds adverts and scores them against real experience.
 
 The sample employees are made up.
 
